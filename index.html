@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K线图学习工具</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>K线图学习工具</h1>
+      <div class="tooltip" id="tooltip"></div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <div class="panel">
+          <h2>添加数据</h2>
+          <form id="addForm">
+            <div class="form-row">
+              <label>日期</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="form-row">
+              <label>开盘价</label>
+              <input type="number" id="open" step="0.01" min="0" required>
+            </div>
+            <div class="form-row">
+              <label>最高价</label>
+              <input type="number" id="high" step="0.01" min="0" required>
+            </div>
+            <div class="form-row">
+              <label>最低价</label>
+              <input type="number" id="low" step="0.01" min="0" required>
+            </div>
+            <div class="form-row">
+              <label>收盘价</label>
+              <input type="number" id="close" step="0.01" min="0" required>
+            </div>
+            <button type="submit" class="btn btn-primary">添加</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>均线设置</h2>
+          <div class="checkbox-group">
+            <label><input type="checkbox" id="ma5" checked> MA5</label>
+            <label><input type="checkbox" id="ma10" checked> MA10</label>
+            <label><input type="checkbox" id="ma20" checked> MA20</label>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>数据管理</h2>
+          <div class="btn-group">
+            <button id="exportBtn" class="btn">导出 JSON</button>
+            <label class="btn btn-file">
+              导入 JSON
+              <input type="file" id="importInput" accept=".json" style="display:none;">
+            </label>
+            <button id="clearBtn" class="btn btn-danger">清空数据</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2>数据列表</h2>
+          <div class="data-list" id="dataList"></div>
+        </div>
+      </aside>
+
+      <section class="chart-area">
+        <canvas id="chart"></canvas>
+      </section>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
